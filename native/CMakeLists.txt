@@ -3570,6 +3570,9 @@ if(MSVC)
         ${CWD}/external/win64/libs/*.dll
         ${CWD}/external/win64/libs/msvcr/*.dll
     )
+    if(NOT USE_VENDOR_STEAM)
+        list(FILTER WINDOWS_DLLS EXCLUDE REGEX "/steam_api64[.]dll$")
+    endif()
     target_compile_options(${ENGINE_NAME} PUBLIC /MP
         /bigobj
         /wd4018 # signed/unsigned mismatch
